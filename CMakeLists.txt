@@ -16,7 +16,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 GuiPrivate ShaderTools)
+find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 ShaderTools)
 qt_standard_project_setup()
 include(GNUInstallDirs)
 

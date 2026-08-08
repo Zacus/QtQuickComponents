@@ -1,4 +1,4 @@
-find_package(Qt6 REQUIRED COMPONENTS Quick QuickTest Test GuiPrivate)
+find_package(Qt6 REQUIRED COMPONENTS Quick QuickTest Test)
 
 set(QTC_TEST_PRIVATE_INCLUDE_DIRS
     "${PROJECT_SOURCE_DIR}/src/theme"
