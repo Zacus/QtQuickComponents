@@ -8,6 +8,10 @@ QQC2.ComboBox {
 
     property int delegateHeight: 30
     property int popupMaxVisibleItems: 8
+    property real popupMinimumWidth: root.width
+    readonly property string effectiveFontFamily: ComponentTheme.fontFamily.length > 0
+        ? ComponentTheme.fontFamily
+        : Application.font.family
     property string placeholderText: ""
     property color pressedBackgroundColor: ComponentTheme.buttonHover
     property color selectedBackgroundColor: ComponentTheme.surfaceHover
@@ -21,7 +25,7 @@ QQC2.ComboBox {
     bottomPadding: 0
     hoverEnabled: true
 
-    font.family: ComponentTheme.fontFamily
+    font.family: root.effectiveFontFamily
     font.pixelSize: ComponentTheme.fontSizeLabel
     font.weight: ComponentTheme.fontWeightMedium
 
@@ -39,8 +43,8 @@ QQC2.ComboBox {
 
         contentItem: Text {
             text: root.textAt(option.index)
-            font.family: ComponentTheme.fontFamily
-            font.pixelSize: ComponentTheme.fontSizeLabel
+            font.family: root.font.family
+            font.pixelSize: root.font.pixelSize
             font.weight: option.selected || option.highlighted
                 ? ComponentTheme.fontWeightMedium
                 : ComponentTheme.fontWeightNormal
@@ -140,7 +144,7 @@ QQC2.ComboBox {
 
     popup: QQC2.Popup {
         y: root.height + 6
-        width: root.width
+        width: Math.max(root.width, root.popupMinimumWidth)
         padding: 4
         implicitHeight: Math.min(
             contentItem.implicitHeight + topPadding + bottomPadding,

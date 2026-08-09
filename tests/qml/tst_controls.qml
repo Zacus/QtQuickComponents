@@ -70,6 +70,16 @@ TestCase {
     }
 
     Component {
+        id: popupWidthComboBoxComponent
+
+        ComboBox {
+            width: 76
+            popupMinimumWidth: 112
+            model: ["0.5x", "2.0x"]
+        }
+    }
+
+    Component {
         id: labelComponent
 
         Label {
@@ -161,6 +171,35 @@ TestCase {
         verify(second !== null)
         compare(second.contentItem.text, "中文")
         second.destroy()
+    }
+
+    function test_comboBoxUsesApplicationFontWhenThemeFamilyIsEmpty() {
+        var combo = createTemporaryObject(comboBoxComponent, this)
+        verify(combo !== null)
+
+        compare(ComponentTheme.fontFamily, "")
+        compare(combo.effectiveFontFamily, Application.font.family)
+        compare(combo.font.family, Application.font.family)
+
+        var normal = combo.delegate.createObject(combo, { "index": 0 })
+        var selected = combo.delegate.createObject(combo, { "index": 1 })
+        verify(normal !== null)
+        verify(selected !== null)
+        compare(normal.contentItem.font.family, combo.font.family)
+        compare(selected.contentItem.font.family, combo.font.family)
+        compare(normal.contentItem.font.pixelSize, combo.font.pixelSize)
+        compare(selected.contentItem.font.pixelSize, combo.font.pixelSize)
+        normal.destroy()
+        selected.destroy()
+    }
+
+    function test_comboBoxPopupHonorsMinimumWidth() {
+        var combo = createTemporaryObject(popupWidthComboBoxComponent, this)
+        verify(combo !== null)
+
+        compare(combo.popup.width, 112)
+        combo.width = 140
+        compare(combo.popup.width, 140)
     }
 
     function test_labelUsesControlLabelApiAndRole() {
